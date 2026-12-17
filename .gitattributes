@@ -1,0 +1,65 @@
+# Line endings are pinned here so that they do not depend on each machine's core.autocrlf.
+* text=auto
+
+# C# and shader sources use CRLF.
+*.cs          text eol=crlf
+*.asmdef      text eol=crlf
+*.asmref      text eol=crlf
+*.shader      text eol=crlf
+*.hlsl        text eol=crlf
+*.cginc       text eol=crlf
+
+# Unity writes its YAML with LF on every platform.
+# text=auto keeps the few .asset files that stay binary under Force Text from being converted.
+*.unity       text=auto eol=lf
+*.prefab      text=auto eol=lf
+*.asset       text=auto eol=lf
+*.meta        text=auto eol=lf
+*.mat         text=auto eol=lf
+*.anim        text=auto eol=lf
+*.controller  text=auto eol=lf
+
+# Scenes, prefabs, and assets merge through UnityYAMLMerge.
+# The driver path is per machine, so each clone defines it in its own git config.
+*.unity       merge=unityyamlmerge
+*.prefab      merge=unityyamlmerge
+*.asset       merge=unityyamlmerge
+
+# Binary assets go to Git LFS.
+# These lines come last because the last matching line wins.
+
+# Images
+*.psd   filter=lfs diff=lfs merge=lfs -text
+*.png   filter=lfs diff=lfs merge=lfs -text
+*.jpg   filter=lfs diff=lfs merge=lfs -text
+*.jpeg  filter=lfs diff=lfs merge=lfs -text
+*.tga   filter=lfs diff=lfs merge=lfs -text
+*.tif   filter=lfs diff=lfs merge=lfs -text
+*.tiff  filter=lfs diff=lfs merge=lfs -text
+*.exr   filter=lfs diff=lfs merge=lfs -text
+*.hdr   filter=lfs diff=lfs merge=lfs -text
+
+# Audio
+*.wav   filter=lfs diff=lfs merge=lfs -text
+*.mp3   filter=lfs diff=lfs merge=lfs -text
+*.ogg   filter=lfs diff=lfs merge=lfs -text
+*.aif   filter=lfs diff=lfs merge=lfs -text
+*.aiff  filter=lfs diff=lfs merge=lfs -text
+*.flac  filter=lfs diff=lfs merge=lfs -text
+
+# Models
+*.fbx   filter=lfs diff=lfs merge=lfs -text
+*.obj   filter=lfs diff=lfs merge=lfs -text
+*.blend filter=lfs diff=lfs merge=lfs -text
+
+# Video
+*.mp4   filter=lfs diff=lfs merge=lfs -text
+*.mov   filter=lfs diff=lfs merge=lfs -text
+*.webm  filter=lfs diff=lfs merge=lfs -text
+
+# Fonts
+*.ttf   filter=lfs diff=lfs merge=lfs -text
+*.otf   filter=lfs diff=lfs merge=lfs -text
+
+# Baked lighting data stays binary even under Force Text.
+LightingData.asset filter=lfs diff=lfs merge=lfs -text
