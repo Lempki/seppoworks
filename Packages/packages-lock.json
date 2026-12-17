@@ -7,6 +7,20 @@
       "dependencies": {},
       "url": "https://package.openupm.com"
     },
+    "com.lempki.seppoworks.core": {
+      "version": "file:com.lempki.seppoworks.core",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {
+        "com.cysharp.unitask": "2.5.11"
+      }
+    },
+    "com.lempki.seppoworks.editorui": {
+      "version": "file:com.lempki.seppoworks.editorui",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
+    },
     "com.unity.burst": {
       "version": "2.0.0",
       "depth": 2,

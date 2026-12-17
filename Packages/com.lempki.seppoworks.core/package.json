@@ -1,0 +1,25 @@
+{
+  "name": "com.lempki.seppoworks.core",
+  "version": "0.1.0",
+  "displayName": "Seppoworks Core",
+  "description": "The genre-agnostic base of Seppoworks, with the kernel, the foundation services, audio, saves and settings, and the scene and session lifetimes.",
+  "unity": "6000.7",
+  "unityRelease": "0f1",
+  "license": "MIT",
+  "author": {
+    "name": "Axel Lindberg",
+    "url": "https://github.com/Lempki"
+  },
+  "documentationUrl": "https://github.com/Lempki/seppoworks/blob/main/Packages/com.lempki.seppoworks.core/README.md",
+  "changelogUrl": "https://github.com/Lempki/seppoworks/blob/main/Packages/com.lempki.seppoworks.core/CHANGELOG.md",
+  "licensesUrl": "https://github.com/Lempki/seppoworks/blob/main/Packages/com.lempki.seppoworks.core/LICENSE.md",
+  "keywords": [
+    "seppoworks",
+    "framework",
+    "services",
+    "service-locator"
+  ],
+  "dependencies": {
+    "com.cysharp.unitask": "2.5.11"
+  }
+}

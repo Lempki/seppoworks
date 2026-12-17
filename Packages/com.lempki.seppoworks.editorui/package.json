@@ -1,0 +1,21 @@
+{
+  "name": "com.lempki.seppoworks.editorui",
+  "version": "0.1.0",
+  "displayName": "Seppoworks EditorUI",
+  "description": "Shared Editor UI primitives, such as styles and widget patterns, for the Seppoworks editor tools. It runs in the Editor only and depends on nothing outside Unity.",
+  "unity": "6000.7",
+  "unityRelease": "0f1",
+  "license": "MIT",
+  "author": {
+    "name": "Axel Lindberg",
+    "url": "https://github.com/Lempki"
+  },
+  "documentationUrl": "https://github.com/Lempki/seppoworks/blob/main/Packages/com.lempki.seppoworks.editorui/README.md",
+  "changelogUrl": "https://github.com/Lempki/seppoworks/blob/main/Packages/com.lempki.seppoworks.editorui/CHANGELOG.md",
+  "licensesUrl": "https://github.com/Lempki/seppoworks/blob/main/Packages/com.lempki.seppoworks.editorui/LICENSE.md",
+  "keywords": [
+    "seppoworks",
+    "editor",
+    "ui"
+  ]
+}
