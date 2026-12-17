@@ -40,9 +40,10 @@ jobs:
           restore-keys: |
             Library-${{ matrix.targetPlatform }}-
 
-      - uses: game-ci/unity-builder@v6
+      # Pinned to a commit rather than a movable tag, because this step receives the Unity account password.
+      - uses: game-ci/unity-builder@0f5bb589bc44895b88a5ce023182e4271420cf54 # v6.0.1
+        # GameCI activates a Personal seat from the account's email and password alone.
         env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
