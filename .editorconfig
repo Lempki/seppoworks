@@ -1,0 +1,239 @@
+# Unity C# conventions, in the subset Visual Studio can enforce as you type.
+# Place this at the Unity project root, beside Assets/ and ProjectSettings/.
+# Commit it.
+# Unity regenerates .csproj files on every reimport, but .editorconfig is read from the file system and survives that, so the rules persist.
+#
+# Everything here is enforced live in the IDE with squiggles and quick-fixes.
+# The conventions .editorconfig cannot express (region structure, tooltip coverage, subscription symmetry, log format, comment sentence discipline, the two-character acronym rule, collection name suffixes) are covered by scripts/validate_conventions.py in the unity-csharp skill.
+
+root = true
+
+[*]
+# UTF-8 without a BOM, CRLF endings.
+# "utf-8" here means no BOM.
+# "utf-8-bom" adds one.
+# This is load-bearing rather than cosmetic: #region names contain an em dash, so a file rewritten in a single-byte encoding corrupts every functional region header.
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{json,yml,yaml}]
+indent_size = 2
+
+[*.{asset,prefab,unity,mat,meta,anim,controller}]
+# Unity YAML.
+# The Editor owns these files entirely.
+# Inheriting crlf from [*] would make every reimport rewrite them, so the ending is left to whatever Unity writes.
+end_of_line = unset
+charset = unset
+trim_trailing_whitespace = false
+insert_final_newline = false
+
+[*.cs]
+charset = utf-8
+end_of_line = crlf
+indent_style = space
+indent_size = 4
+tab_width = 4
+
+#### Formatting ####
+
+# Allman braces everywhere.
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+csharp_new_line_before_members_in_object_initializers = true
+csharp_new_line_before_members_in_anonymous_types = true
+csharp_new_line_between_query_expression_clauses = true
+
+# Braceless single-line bodies are allowed.
+# Multi-line bodies must be braced.
+csharp_prefer_braces = when_multiline:suggestion
+
+# using directives outside the namespace, at the top, alphabetical order (not System first).
+csharp_using_directive_placement = outside_namespace:error
+dotnet_sort_system_directives_first = false
+dotnet_separate_import_directive_groups = false
+
+csharp_indent_case_contents = true
+csharp_indent_switch_labels = true
+csharp_indent_labels = one_less_than_current
+csharp_indent_block_contents = true
+csharp_indent_braces = false
+
+csharp_space_after_cast = false
+csharp_space_after_keywords_in_control_flow_statements = true
+csharp_space_between_method_declaration_parameter_list_parentheses = false
+csharp_space_between_method_call_parameter_list_parentheses = false
+csharp_space_between_parentheses = false
+csharp_space_before_colon_in_inheritance_clause = true
+csharp_space_after_colon_in_inheritance_clause = true
+csharp_space_around_binary_operators = before_and_after
+csharp_space_before_comma = false
+csharp_space_after_comma = true
+csharp_space_before_semicolon_in_for_statement = false
+csharp_space_after_semicolon_in_for_statement = true
+
+csharp_preserve_single_line_statements = true
+csharp_preserve_single_line_blocks = true
+
+#### Language Style ####
+
+# Always state the access modifier.
+dotnet_style_require_accessibility_modifiers = always:error
+
+# Explicit types.
+# Unity code is read far more often than it is written, and the concrete component type at a call site is usually the thing the reader needs.
+csharp_style_var_for_built_in_types = false:suggestion
+csharp_style_var_when_type_is_apparent = true:silent
+csharp_style_var_elsewhere = false:suggestion
+
+csharp_style_expression_bodied_properties = true:suggestion
+csharp_style_expression_bodied_accessors = true:suggestion
+csharp_style_expression_bodied_indexers = true:suggestion
+csharp_style_expression_bodied_methods = false:suggestion
+csharp_style_expression_bodied_constructors = false:suggestion
+csharp_style_expression_bodied_lambdas = true:suggestion
+
+csharp_style_prefer_switch_expression = true:suggestion
+csharp_style_prefer_pattern_matching = true:suggestion
+csharp_style_pattern_matching_over_is_with_cast_check = true:suggestion
+csharp_style_pattern_matching_over_as_with_null_check = true:suggestion
+csharp_style_inlined_variable_declaration = true:suggestion
+csharp_prefer_simple_using_statement = true:suggestion
+csharp_style_prefer_index_operator = true:suggestion
+csharp_style_prefer_range_operator = true:suggestion
+csharp_style_deconstructed_variable_declaration = true:suggestion
+csharp_style_throw_expression = true:suggestion
+
+dotnet_style_object_initializer = true:suggestion
+dotnet_style_collection_initializer = true:suggestion
+dotnet_style_prefer_auto_properties = true:suggestion
+dotnet_style_prefer_conditional_expression_over_assignment = true:silent
+dotnet_style_prefer_conditional_expression_over_return = true:silent
+dotnet_style_readonly_field = true:suggestion
+dotnet_style_predefined_type_for_locals_parameters_members = true:suggestion
+dotnet_style_predefined_type_for_member_access = true:suggestion
+dotnet_style_qualification_for_field = false:suggestion
+dotnet_style_qualification_for_property = false:suggestion
+dotnet_style_qualification_for_method = false:suggestion
+dotnet_style_qualification_for_event = false:suggestion
+
+# Null-propagating and null-coalescing suggestions are DISABLED on purpose.
+# UnityEngine.Object overrides == to model destroyed objects as pseudo-null, and these operators compile against real reference null, so they bypass that override and treat a destroyed object as alive.
+# Visual Studio cannot tell the two cases apart, so its suggestion is wrong roughly whenever it matters most.
+dotnet_style_null_propagation = false:none
+dotnet_style_coalesce_expression = false:none
+csharp_style_conditional_delegate_call = false:none
+dotnet_style_prefer_is_null_check_over_reference_equality_method = true:silent
+
+#### Naming ####
+
+# --- Symbol Groups ---
+dotnet_naming_symbols.constants.applicable_kinds = field
+dotnet_naming_symbols.constants.applicable_accessibilities = *
+dotnet_naming_symbols.constants.required_modifiers = const
+
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private, protected, private_protected
+
+dotnet_naming_symbols.public_fields.applicable_kinds = field
+dotnet_naming_symbols.public_fields.applicable_accessibilities = public, internal, protected_internal
+
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+
+dotnet_naming_symbols.type_parameters.applicable_kinds = type_parameter
+
+dotnet_naming_symbols.pascal_members.applicable_kinds = class, struct, enum, delegate, event, method, property, namespace
+dotnet_naming_symbols.pascal_members.applicable_accessibilities = *
+
+dotnet_naming_symbols.parameters_and_locals.applicable_kinds = parameter, local
+
+dotnet_naming_symbols.async_methods.applicable_kinds = method
+dotnet_naming_symbols.async_methods.required_modifiers = async
+
+# --- Styles ---
+dotnet_naming_style.screaming_snake_case.capitalization = all_upper
+dotnet_naming_style.screaming_snake_case.word_separator = _
+
+dotnet_naming_style.underscore_camel_case.capitalization = camel_case
+dotnet_naming_style.underscore_camel_case.required_prefix = _
+
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+
+dotnet_naming_style.camel_case.capitalization = camel_case
+
+dotnet_naming_style.i_prefixed.capitalization = pascal_case
+dotnet_naming_style.i_prefixed.required_prefix = I
+
+dotnet_naming_style.t_prefixed.capitalization = pascal_case
+dotnet_naming_style.t_prefixed.required_prefix = T
+
+dotnet_naming_style.async_suffixed.capitalization = pascal_case
+dotnet_naming_style.async_suffixed.required_suffix = Async
+
+# --- Rules ---
+dotnet_naming_rule.constants_are_screaming_snake_case.symbols = constants
+dotnet_naming_rule.constants_are_screaming_snake_case.style = screaming_snake_case
+dotnet_naming_rule.constants_are_screaming_snake_case.severity = warning
+
+dotnet_naming_rule.private_fields_are_underscore_camel.symbols = private_fields
+dotnet_naming_rule.private_fields_are_underscore_camel.style = underscore_camel_case
+dotnet_naming_rule.private_fields_are_underscore_camel.severity = warning
+
+dotnet_naming_rule.public_fields_are_pascal.symbols = public_fields
+dotnet_naming_rule.public_fields_are_pascal.style = pascal_case
+dotnet_naming_rule.public_fields_are_pascal.severity = warning
+
+dotnet_naming_rule.interfaces_are_i_prefixed.symbols = interfaces
+dotnet_naming_rule.interfaces_are_i_prefixed.style = i_prefixed
+dotnet_naming_rule.interfaces_are_i_prefixed.severity = warning
+
+dotnet_naming_rule.type_parameters_are_t_prefixed.symbols = type_parameters
+dotnet_naming_rule.type_parameters_are_t_prefixed.style = t_prefixed
+dotnet_naming_rule.type_parameters_are_t_prefixed.severity = warning
+
+dotnet_naming_rule.async_methods_are_suffixed.symbols = async_methods
+dotnet_naming_rule.async_methods_are_suffixed.style = async_suffixed
+dotnet_naming_rule.async_methods_are_suffixed.severity = warning
+
+dotnet_naming_rule.members_are_pascal.symbols = pascal_members
+dotnet_naming_rule.members_are_pascal.style = pascal_case
+dotnet_naming_rule.members_are_pascal.severity = warning
+
+dotnet_naming_rule.parameters_and_locals_are_camel.symbols = parameters_and_locals
+dotnet_naming_rule.parameters_and_locals_are_camel.style = camel_case
+dotnet_naming_rule.parameters_and_locals_are_camel.severity = warning
+
+# NOTE: The two-character acronym rule (PlayerID, _isUIVisible) cannot be expressed here.
+# EditorConfig naming styles have no notion of acronym length, and the casing rules above accept both PlayerID and PlayerId.
+# The validator script checks it instead.
+
+#### Analyzer Severities ####
+
+# XML documentation on public members.
+# Requires GenerateDocumentationFile, which Unity does not set, so this is a suggestion rather than a warning.
+dotnet_diagnostic.CS1591.severity = suggestion
+
+# Unawaited async calls.
+# In Unity this is usually a genuine fire-and-forget bug rather than an intentional discard, and an intentional one is written as `_ = Foo();`.
+dotnet_diagnostic.CS4014.severity = warning
+
+# Unused private members.
+# Lifecycle callbacks are invoked by the engine, not by code, so this fires on correct Unity code constantly.
+# Suppressed on purpose.
+dotnet_diagnostic.IDE0051.severity = none
+dotnet_diagnostic.IDE0052.severity = none
+
+# Serialized fields are assigned by the Inspector, not by code.
+dotnet_diagnostic.CS0649.severity = none
+dotnet_diagnostic.CS0414.severity = none
+
+# Do not reformat or lint imported code.
+[Assets/{Plugins,ThirdParty,Vendor,Samples}/**.cs]
+generated_code = true
+dotnet_analyzer_diagnostic.severity = none
